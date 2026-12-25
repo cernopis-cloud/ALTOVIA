@@ -35,7 +35,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(v, hi
 const live = () => (studio && active.dataset.mode === 'webgl' ? studio : null)
 const stepShot = () => parts()[step - 1] || vehicle().camera
 const imageUrl = (i: number, n: number) =>
-  n ? '/posters/' + vehicles[i].id + '-' + n + '.webp' : vehicles[i].posterPath
+  n ? import.meta.env.BASE_URL + 'posters/' + vehicles[i].id + '-' + n + '.webp' : vehicles[i].posterPath
 
 function theme(i: number) {
   const car = vehicles[i]

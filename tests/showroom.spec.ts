@@ -22,7 +22,7 @@ test('loads only the active GLB and neighbors, checks all named meshes', async (
     if (r.url().endsWith('.glb')) urls.push(r.url().split('/').pop()!)
   })
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto('/')
+  await page.goto('./')
   await ready(page)
   await expect.poll(() => urls.length).toBe(2)
   expect(urls).toEqual(['296.glb', 'svj.glb'])
@@ -51,7 +51,7 @@ test('loads only the active GLB and neighbors, checks all named meshes', async (
 })
 
 test('drag and trackpad lock the dominant axis and consume momentum once', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await ready(page)
   await drag(page, 840, 530)
   await car(page, 'svj')
@@ -74,7 +74,7 @@ test('drag and trackpad lock the dominant axis and consume momentum once', async
 })
 
 test('wheel through detail stops and back, exit and change during inspection', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('./')
   await ready(page)
   for (const i of [1, 2, 3, 2, 1, 0, 1, 2, 3]) {
     const current = Number(await page.locator('#stage').getAttribute('data-step'))
@@ -97,7 +97,7 @@ test('wheel through detail stops and back, exit and change during inspection', a
 test('missing or corrupted GLB only affects that car', async ({ page }) => {
   await page.route('**/296.glb', (r) => r.fulfill({ status: 404 }))
   await page.route('**/svj.glb', (r) => r.fulfill({ body: 'broken', contentType: 'model/gltf-binary' }))
-  await page.goto('/')
+  await page.goto('./')
   for (const id of ['296', 'svj']) {
     await car(page, id)
     await expect(page.locator('.slide.active')).toHaveAttribute('data-mode', 'poster')
@@ -118,7 +118,7 @@ test('no WebGL, keyboard control, explicit model selection and reduced motion', 
     } as typeof orig
   })
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
+  await page.goto('./')
   await page.keyboard.press('ArrowRight')
   await car(page, 'svj')
   await expect(page.locator('.poster')).toBeVisible()
@@ -139,7 +139,7 @@ test('touch swipe changes car, native vertical scroll inspects without switching
     isMobile: true,
   })
   const client = await page.context().newCDPSession(page)
-  await page.goto('http://127.0.0.1:4173/')
+  await page.goto('http://127.0.0.1:4173/ALTOVIA/')
   await ready(page)
   async function swipe(x: number, y: number, dx: number, dy: number) {
     await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
@@ -177,7 +177,7 @@ test('live WebGL framing, caption timing and context loss recovery', async ({ pa
       return name === 'WEBGL_debug_renderer_info' ? null : ext.call(this, name)
     }
   })
-  await page.goto('/')
+  await page.goto('./')
   const active = page.locator('.slide.active')
   await expect(active).toHaveAttribute('data-mode', 'webgl', { timeout: 50000 })
   const canvas = active.locator('canvas')
